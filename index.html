@@ -191,6 +191,15 @@ footer{border-top:1px solid var(--line);padding:22px 24px;text-align:center;colo
           <div class="card-foot"><span class="category">PUZZLE · MEMORY</span><button class="play" onclick="openGame('games/more/memory-match/index.html','MEMORY MATCH')">PLAY NOW ↗</button></div>
         </div>
       </article>
+
+      <article class="card" data-search="cookie clicker idle bakery cookies production clicker">
+        <div class="art" style="background:#07539b url('games/cookie-clicker/cover.jpg') center/cover no-repeat"><span class="tag">IDLE</span></div>
+        <div class="card-body"><h3>Cookie Clicker</h3><p>Click cookies, buy buildings, unlock upgrades, and build a cookie empire.</p><div class="card-foot"><span class="category">IDLE · CLICKER</span><button class="play" onclick="openGame('games/cookie-clicker/index.html','COOKIE CLICKER')">PLAY NOW ↗</button></div></div>
+      </article>
+      <article class="card" data-search="idle breakout brick breaker idle arcade">
+        <div class="art" style="background:#f4efd9 url('games/idle-breakout/cover.jpg') center/cover no-repeat"><span class="tag">IDLE</span></div>
+        <div class="card-body"><h3>Idle Breakout</h3><p>Break through layers of bricks, upgrade your balls, and keep the board clearing.</p><div class="card-foot"><span class="category">IDLE · ARCADE</span><button class="play" onclick="openGame('games/idle-breakout/index.html','IDLE BREAKOUT')">PLAY NOW ↗</button></div></div>
+      </article>
     </div>
     <div class="empty" id="emptyState">No games match that search.</div>
   </section>
@@ -200,9 +209,9 @@ footer{border-top:1px solid var(--line);padding:22px 24px;text-align:center;colo
     <section aria-labelledby="versionHistoryTitle" style="margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:rgba(167,139,250,.06)">
       <h3 id="versionHistoryTitle" style="margin:0 0 14px;color:var(--bright);letter-spacing:.1em;font-size:.85rem">VERSION HISTORY</h3>
       <article style="padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px">
-        <strong>Version 1.0.19 · December 4, 2026</strong>
+        <strong>Version 1.0.20 · December 4, 2026</strong>
         <ul style="margin:8px 0 14px;padding-left:20px;color:var(--muted)">
-          <li>Added Idle Mining Empire with in-hub play and the existing full-screen game player.</li><li>Replaced emoji game artwork with custom vector game icons.</li>
+          <li>Added Idle Mining Empire with in-hub play and the existing full-screen game player.</li><li>Replaced emoji game artwork with custom vector game icons.</li><li>Added Cookie Clicker and Idle Breakout with in-hub play and dedicated mod menus.</li>
         </ul>
       </article>
       <article style="padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px">
@@ -309,13 +318,27 @@ footer{border-top:1px solid var(--line);padding:22px 24px;text-align:center;colo
     <button class="play" onclick="showTab('games')">BACK TO GAMES</button>
   </section>
 </main>
-<footer>© 2026 · GAME HUB <span style="color:#a78bfa">/</span> Built for playing. <span class="site-version">VERSION 1.0.19</span></footer>
+<footer>© 2026 · GAME HUB <span style="color:#a78bfa">/</span> Built for playing. <span class="site-version">VERSION 1.0.20</span></footer>
 <div class="game-overlay" id="gameOverlay" role="dialog" aria-modal="true" aria-label="Game player">
   <div class="game-bar">
     <div class="game-title" id="gameTitle">🏓 &nbsp; TABLE TENNIS WORLD TOUR <span style="color:#a78bfa">· MODDED</span></div>
     <div class="game-actions"><button id="modMenuButton" onclick="toggleModMenu()" style="display:none">MOD MENU /</button><a id="gameNewTab" href="games/table-tennis/index.html" target="_blank" rel="noopener">OPEN IN NEW TAB ↗</a><button onclick="closeGame()" aria-label="Close game">✕ CLOSE</button></div>
   </div>
   <div class="game-frame-wrap"><iframe class="game-frame" id="gameFrame" title="Selected game" allow="autoplay; fullscreen; gamepad; pointer-lock" allowfullscreen></iframe>
+  
+  <section class="idle-mod-panel" id="cookieModPanel" aria-label="Cookie Clicker mod menu">
+    <div class="idle-mod-head"><strong>COOKIE CLICKER MODS</strong><button onclick="toggleModMenu()">✕</button></div>
+    <label for="cookieAmount">Set cookie balance</label><input id="cookieAmount" type="number" min="0" step="any" value="1000000000">
+    <div class="idle-mod-actions"><button class="primary" onclick="cookieSet()">SET COOKIES</button><button onclick="cookieAdd()">+1 BILLION</button><button onclick="cookieMax()">MAX COOKIES</button><button onclick="cookieRefresh()">REFRESH STATS</button></div>
+    <label for="buildingAmount">Set each building count</label><input id="buildingAmount" type="number" min="0" max="1000000" step="1" value="100">
+    <div class="idle-mod-actions"><button class="primary" onclick="cookieBuildings()">APPLY BUILDINGS</button></div>
+    <p class="idle-mod-note" id="cookieModStatus">Wait for Cookie Clicker to finish loading, then apply a mod. Press / to toggle.</p>
+  </section>
+  <section class="idle-mod-panel" id="breakoutModPanel" aria-label="Idle Breakout mod menu">
+    <div class="idle-mod-head"><strong>IDLE BREAKOUT MODS</strong><button onclick="toggleModMenu()">✕</button></div>
+    <div class="idle-mod-actions"><button class="primary" id="breakoutAutoButton" onclick="breakoutToggleAuto()">START AUTO-CLICK</button><button onclick="breakoutClick()">CLICK GAME</button></div>
+    <p class="idle-mod-note" id="breakoutModStatus">Auto-click sends repeated clicks to the game canvas. Press / to toggle.</p>
+  </section>
   <section class="idle-mod-panel" id="idleModPanel" aria-label="Idle Mining Empire mod menu">
     <div class="idle-mod-head"><strong>IDLE MINING MODS</strong><button onclick="toggleModMenu()" aria-label="Close mod menu">✕</button></div>
     <label for="idleCashInput">Set cash</label><input id="idleCashInput" type="number" min="0" step="any" value="1000000">
@@ -329,9 +352,21 @@ footer{border-top:1px solid var(--line);padding:22px 24px;text-align:center;colo
 <script>
 const overlay=document.getElementById('gameOverlay');
 let currentGame='games/table-tennis/index.html';
-function openGame(file='games/table-tennis/index.html',title='TABLE TENNIS WORLD TOUR'){currentGame=file;document.getElementById('modMenuButton').style.display=(file.includes('gladihoppers')||file.includes('idle-mining-empire'))?'inline-block':'none';document.getElementById('idleModPanel').classList.remove('open');const frame=document.getElementById('gameFrame');frame.src=file;document.getElementById('gameTitle').textContent=title+(file.includes('gladihoppers')||file.includes('idle-mining-empire')?'':' · MODDED');document.getElementById('gameNewTab').href=file;overlay.classList.add('open');document.body.style.overflow='hidden'}
-function closeGame(){overlay.classList.remove('open');document.body.style.overflow='';}
-function toggleModMenu(){if(currentGame.includes('idle-mining-empire')){document.getElementById('idleModPanel').classList.toggle('open');return}const frame=document.getElementById('gameFrame');try{frame.contentWindow.postMessage({type:'GH_TOGGLE_MOD_MENU'},'*')}catch(error){console.warn('Could not reach Gladihoppers mod menu',error)}}
+function openGame(file='games/table-tennis/index.html',title='TABLE TENNIS WORLD TOUR'){currentGame=file;document.getElementById('modMenuButton').style.display=(file.includes('gladihoppers')||file.includes('idle-mining-empire')||file.includes('cookie-clicker')||file.includes('idle-breakout'))?'inline-block':'none';document.getElementById('idleModPanel').classList.remove('open');const frame=document.getElementById('gameFrame');frame.src=file;document.getElementById('gameTitle').textContent=title+(file.includes('gladihoppers')||file.includes('idle-mining-empire')?'':' · MODDED');document.getElementById('gameNewTab').href=file;overlay.classList.add('open');document.body.style.overflow='hidden'}
+function closeGame(){overlay.classList.remove('open');document.body.style.overflow='';if(breakoutAutoTimer){clearInterval(breakoutAutoTimer);breakoutAutoTimer=null;document.getElementById('breakoutAutoButton').textContent='START AUTO-CLICK';}}
+function toggleModMenu(){if(currentGame.includes('cookie-clicker')){document.getElementById('cookieModPanel').classList.toggle('open');return}if(currentGame.includes('idle-breakout')){document.getElementById('breakoutModPanel').classList.toggle('open');return}if(currentGame.includes('idle-mining-empire')){document.getElementById('idleModPanel').classList.toggle('open');return}const frame=document.getElementById('gameFrame');try{frame.contentWindow.postMessage({type:'GH_TOGGLE_MOD_MENU'},'*')}catch(error){console.warn('Could not reach Gladihoppers mod menu',error)}}
+
+let breakoutAutoTimer=null;
+function cookieGame(){try{const w=document.getElementById('gameFrame').contentWindow;return w.Game&&typeof w.Game.cookies==='number'?w.Game:null}catch(e){return null}}
+function cookieStatus(t){const e=document.getElementById('cookieModStatus');if(e)e.textContent=t}
+function cookieSave(g){try{if(typeof g.WriteSave==='function')g.WriteSave(1)}catch(e){}}
+function cookieSet(){const g=cookieGame(),n=Number(document.getElementById('cookieAmount').value);if(!g){cookieStatus('Game is still loading.');return}if(!Number.isFinite(n)||n<0){cookieStatus('Enter a valid non-negative amount.');return}g.cookies=n;g.cookiesEarned=Math.max(g.cookiesEarned||0,n);g.RefreshStore&&g.RefreshStore();cookieSave(g);cookieStatus('Cookie balance set to '+n.toLocaleString()+'.')}
+function cookieAdd(){const g=cookieGame();if(!g){cookieStatus('Game is still loading.');return}if(typeof g.Earn==='function')g.Earn(1e9);else g.cookies+=1e9;cookieSave(g);cookieStatus('Added 1 billion cookies.')}
+function cookieMax(){const g=cookieGame();if(!g){cookieStatus('Game is still loading.');return}g.cookies=Number.MAX_SAFE_INTEGER/100;g.cookiesEarned=Math.max(g.cookiesEarned||0,g.cookies);g.RefreshStore&&g.RefreshStore();cookieSave(g);cookieStatus('Cookie balance set to a very large amount.')}
+function cookieBuildings(){const g=cookieGame(),n=Math.floor(Number(document.getElementById('buildingAmount').value));if(!g){cookieStatus('Game is still loading.');return}if(!Number.isFinite(n)||n<0||n>1e6){cookieStatus('Choose a building count from 0 to 1,000,000.');return}let count=0;for(const b of (g.ObjectsById||[])){if(!b)continue;b.amount=n;count++}g.CalculateGains&&g.CalculateGains();g.RefreshStore&&g.RefreshStore();cookieSave(g);cookieStatus('Set '+count+' building types to '+n+'.')}
+function cookieRefresh(){const g=cookieGame();cookieStatus(g?'Cookies: '+g.cookies.toLocaleString()+' · Per second: '+Number(g.cookiesPs||0).toLocaleString():'Game is still loading.')}
+function breakoutClick(){try{const w=document.getElementById('gameFrame').contentWindow,c=w.document.getElementById('canvas');if(!c){document.getElementById('breakoutModStatus').textContent='Game canvas not found yet.';return}const r=c.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;c.dispatchEvent(new w.MouseEvent('mousedown',{bubbles:true,clientX:x,clientY:y,button:0}));c.dispatchEvent(new w.MouseEvent('mouseup',{bubbles:true,clientX:x,clientY:y,button:0}));document.getElementById('breakoutModStatus').textContent='Sent a click to the center of the game canvas.'}catch(e){document.getElementById('breakoutModStatus').textContent='Could not access the game canvas.'}}
+function breakoutToggleAuto(){if(breakoutAutoTimer){clearInterval(breakoutAutoTimer);breakoutAutoTimer=null;document.getElementById('breakoutAutoButton').textContent='START AUTO-CLICK';document.getElementById('breakoutModStatus').textContent='Auto-click stopped.';return}breakoutAutoTimer=setInterval(breakoutClick,250);document.getElementById('breakoutAutoButton').textContent='STOP AUTO-CLICK';document.getElementById('breakoutModStatus').textContent='Auto-clicking every 250 ms.'}
 function idleGame(){try{const w=document.getElementById('gameFrame').contentWindow;return w.ig&&w.ig.game&&w.ig.game.gameController?{w,game:w.ig.game,controller:w.ig.game.gameController}:null}catch(e){return null}}
 function idleStatus(message){const el=document.getElementById('idleModStatus');if(el)el.textContent=message}
 function idleSetCash(){const x=idleGame();const amount=Number(document.getElementById('idleCashInput').value);if(!x){idleStatus('Game is still loading. Start the game and try again.');return}if(!Number.isFinite(amount)||amount<0){idleStatus('Enter a valid non-negative cash amount.');return}const current=x.controller.PlayerMoney();x.controller.addMoney(amount-current);x.controller.saveGameData();idleStatus('Cash set to '+amount.toLocaleString()+'.')}
@@ -342,7 +377,7 @@ function idleMaxLevels(){document.getElementById('idleLevelInput').value='500';i
 function idleRefreshStats(){const x=idleGame();if(!x){idleStatus('Game is still loading. Start the game and try again.');return}const shafts=x.controller.businessManager&&x.controller.businessManager.mineshaft;const level=Array.isArray(shafts)?shafts.reduce((n,s)=>n+(s&&s.saveData?Number(s.saveData.level)||0:0),0):0;idleStatus('Cash: '+Number(x.controller.PlayerMoney()).toLocaleString()+' · Combined shaft levels: '+level+'.')}
 function showTab(tab){const games=tab==='games';document.getElementById('gamesPanel').style.display=games?'block':'none';document.getElementById('hero').style.display=games?'block':'none';document.getElementById('settingsPanel').style.display=games?'none':'block';document.getElementById('gamesTab').classList.toggle('active',games);document.getElementById('settingsTab').classList.toggle('active',!games);window.scrollTo({top:0,behavior:'smooth'})}
 document.getElementById('searchInput').addEventListener('input',function(){const q=this.value.trim().toLowerCase();const cards=[...document.querySelectorAll('.card')];let count=0;cards.forEach(card=>{const visible=card.dataset.search.includes(q)||card.innerText.toLowerCase().includes(q);card.style.display=visible?'':'none';if(visible)count++});document.getElementById('emptyState').style.display=count?'none':'block';document.getElementById('countText').textContent=count+' game'+(count===1?'':'s')+' available'});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame();if((e.code==='Slash'||e.key==='/'||e.key==='?')&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&(currentGame.includes('gladihoppers')||currentGame.includes('idle-mining-empire'))&&overlay.classList.contains('open'))toggleModMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame();if((e.code==='Slash'||e.key==='/'||e.key==='?')&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&(currentGame.includes('gladihoppers')||currentGame.includes('idle-mining-empire')||currentGame.includes('cookie-clicker')||currentGame.includes('idle-breakout'))&&overlay.classList.contains('open'))toggleModMenu()});
 </script>
 </body>
 </html>
