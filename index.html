@@ -80,7 +80,7 @@ footer{border-top:1px solid var(--line);padding:22px 24px;text-align:center;colo
   </section>
   <section id="gamesPanel">
     <div class="section-head">
-      <div><h2>AVAILABLE GAMES</h2><p id="countText">12 games available</p></div>
+      <div><h2>AVAILABLE GAMES</h2><p id="countText">13 games available</p></div>
       <label class="search"><input id="searchInput" type="search" placeholder="Search games..." autocomplete="off" aria-label="Search games"></label>
     </div>
     <div class="grid" id="gameGrid">
@@ -114,6 +114,14 @@ footer{border-top:1px solid var(--line);padding:22px 24px;text-align:center;colo
           <h3>82-0</h3>
           <p>A clean two-panel NBA draft. Spin for a franchise era, browse its player cards with stats and badges, and build your five on the side.</p>
           <div class="card-foot"><span class="category">SPORTS · BASKETBALL</span><button class="play" onclick="openGame('games/82-0/index.html','82-0 · BUILD YOUR ROSTER')">PLAY NOW ↗</button></div>
+        </div>
+      </article>
+      <article class="card" data-search="idle mining empire idle mining tycoon mine gold upgrade idle simulator management">
+        <div class="art"><span class="tag">NEW</span><div class="game-icon" aria-hidden="true">⛏️</div></div>
+        <div class="card-body">
+          <h3>Idle Mining Empire</h3>
+          <p>Build your mining operation, dig for resources, upgrade your workers, and grow your underground empire.</p>
+          <div class="card-foot"><span class="category">IDLE · MANAGEMENT</span><button class="play" onclick="openGame('games/idle-mining-empire/index.html','IDLE MINING EMPIRE')">PLAY NOW ↗</button></div>
         </div>
       </article>
       <article class="card" data-search="snake arcade · classic classic browser game">
@@ -188,6 +196,12 @@ footer{border-top:1px solid var(--line);padding:22px 24px;text-align:center;colo
     <p>Game Hub brings games and study resources together in one organized place. More learning sections can be added as they are built.</p>
     <section aria-labelledby="versionHistoryTitle" style="margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:rgba(167,139,250,.06)">
       <h3 id="versionHistoryTitle" style="margin:0 0 14px;color:var(--bright);letter-spacing:.1em;font-size:.85rem">VERSION HISTORY</h3>
+      <article style="padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px">
+        <strong>Version 1.0.18 · December 4, 2026</strong>
+        <ul style="margin:8px 0 14px;padding-left:20px;color:var(--muted)">
+          <li>Added Idle Mining Empire with in-hub play and the existing full-screen game player.</li>
+        </ul>
+      </article>
       <article style="padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px">
         <strong>Version 1.0.17 · November 10, 2026</strong>
         <ul style="margin:8px 0 0;padding-left:20px;color:var(--muted)">
@@ -292,7 +306,7 @@ footer{border-top:1px solid var(--line);padding:22px 24px;text-align:center;colo
     <button class="play" onclick="showTab('games')">BACK TO GAMES</button>
   </section>
 </main>
-<footer>© 2026 · GAME HUB <span style="color:#a78bfa">/</span> Built for playing. <span class="site-version">VERSION 1.0.17</span></footer>
+<footer>© 2026 · GAME HUB <span style="color:#a78bfa">/</span> Built for playing. <span class="site-version">VERSION 1.0.18</span></footer>
 <div class="game-overlay" id="gameOverlay" role="dialog" aria-modal="true" aria-label="Game player">
   <div class="game-bar">
     <div class="game-title" id="gameTitle">🏓 &nbsp; TABLE TENNIS WORLD TOUR <span style="color:#a78bfa">· MODDED</span></div>
