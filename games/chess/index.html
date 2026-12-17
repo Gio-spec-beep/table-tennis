@@ -20,7 +20,7 @@ button{font:inherit;cursor:pointer}.app{max-width:1160px;margin:auto}.top{displa
 <div class="player bottom"><div class="player-info"><div class="avatar">♔</div><div><div class="player-name">White</div><div class="player-sub">Player 1</div></div></div><span class="turn-pill active" id="whiteTurn">YOUR TURN</span></div>
 </section>
 <aside class="side">
-<section class="side-card"><h2>GAME STATUS</h2><div class="status" id="status">White to move</div><div class="hint" id="hint">Select a piece, then choose a highlighted square.</div><div class="actions"><button class="action primary" onclick="newGame()">New game</button><button class="action" onclick="undoMove()">Undo move</button><button class="action" onclick="flipBoard()">Flip board</button><button class="action" onclick="toggleCoords()">Coordinates: On</button></div></section>
+<section class="side-card"><h2>GAME STATUS</h2><div class="status" id="status">White to move</div><div class="hint" id="hint">Select a piece, then choose a highlighted square.</div><div class="actions"><button class="action primary" onclick="newGame()">New game</button><button class="action" onclick="undoMove()">Undo move</button><button class="action" onclick="flipBoard()">Flip board</button><button class="action" id="coordsButton" onclick="toggleCoords()">Coordinates: On</button></div></section>
 <section class="side-card"><h2>CAPTURED PIECES</h2><div class="hint">White captured</div><div class="captured" id="whiteCaptured"></div><div class="hint" style="margin-top:9px">Black captured</div><div class="captured" id="blackCaptured"></div></section>
 <section class="side-card moves-card"><h2>MOVE HISTORY</h2><div class="move-list" id="moveList"><div class="moves-empty">Moves will appear here.</div></div></section>
 </aside>
@@ -52,7 +52,7 @@ function attacked(s,r,c,by){
 function inCheck(s,color){let k=findKing(s,color);return !k||attacked(s,k[0],k[1],color==='w'?'b':'w')}
 function pseudo(s,r,c){
  const p=s.b[r][c],color=side(p),type=p.toUpperCase(),out=[],b=s.b,add=(rr,cc,extra={})=>{if(inside(rr,cc)&&side(b[rr][cc])!==color)out.push({from:[r,c],to:[rr,cc],...extra})};
- if(type==='P'){let d=color==='w'?-1:1,start=color==='w'?6:1,last=color==='w'?0:7;if(inside(r+d,c)&&!b[r+d][c]){add(r+d,c);if(r===start&&!b[r+2*d][c])add(r+2*d,c,{double:true})}for(let dc of [-1,1]){let rr=r+d,cc=c+dc;if(inside(rr,cc)&&side(b[rr][cc])=== (color==='w'?'b':'w'))add(rr,cc);if(s.ep&&s.ep.r===rr&&s.ep.c===cc)add(rr,cc,{ep:true})}}
+ if(type==='P'){let d=color==='w'?-1:1,start=color==='w'?6:1,last=color==='w'?0:7;if(inside(r+d,c)&&!b[r+d][c]){add(r+d,c,{promote:r+d===last});if(r===start&&!b[r+2*d][c])add(r+2*d,c,{double:true})}for(let dc of [-1,1]){let rr=r+d,cc=c+dc;if(inside(rr,cc)&&side(b[rr][cc])=== (color==='w'?'b':'w'))add(rr,cc,{promote:rr===last});if(s.ep&&s.ep.r===rr&&s.ep.c===cc)add(rr,cc,{ep:true})}}
  if(type==='N'){for(let [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])add(r+dr,c+dc)}
  if(type==='K'){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc)add(r+dr,c+dc);let row=color==='w'?7:0,enemy=color==='w'?'b':'w';if(r===row&&c===4&&!inCheck(s,color)){let ks=color==='w'?'K':'k',qs=color==='w'?'Q':'q';if(s.castle[ks]&&b[row][5]===null&&b[row][6]===null&&b[row][7]===(color==='w'?'R':'r')&&!attacked(s,row,5,enemy)&&!attacked(s,row,6,enemy))out.push({from:[r,c],to:[row,6],castle:'K'});if(s.castle[qs]&&b[row][1]===null&&b[row][2]===null&&b[row][3]===null&&b[row][0]===(color==='w'?'R':'r')&&!attacked(s,row,3,enemy)&&!attacked(s,row,2,enemy))out.push({from:[r,c],to:[row,2],castle:'Q'})}}
  if(['R','B','Q'].includes(type)){let dirs=[];if(type!=='B')dirs.push([1,0],[-1,0],[0,1],[0,-1]);if(type!=='R')dirs.push([1,1],[1,-1],[-1,1],[-1,-1]);for(let [dr,dc] of dirs){let rr=r+dr,cc=c+dc;while(inside(rr,cc)){if(!b[rr][cc])out.push({from:[r,c],to:[rr,cc]});else{if(side(b[rr][cc])!==color)out.push({from:[r,c],to:[rr,cc]});break}rr+=dr;cc+=dc}}}
@@ -81,11 +81,11 @@ function render(){
 }
 function tap(r,c){if($('promotionModal').classList.contains('show'))return;let p=state.b[r][c];if(selected){let m=legal.find(x=>x.to[0]===r&&x.to[1]===c);if(m){if(m.promote){pendingPromotion=m;$('promotionChoices').innerHTML='';for(let t of ['Q','R','B','N']){let b=document.createElement('button');b.textContent=glyph[state.turn==='w'?t:t.toLowerCase()];b.onclick=()=>finishMove(m,t);$('promotionChoices').append(b)}$('promotionModal').classList.add('show');return}finishMove(m);return}}
  if(p&&side(p)===state.turn){selected=[r,c];legal=legalMoves(state).filter(x=>x.from[0]===r&&x.from[1]===c)}else{selected=null;legal=[]}render()}
-function finishMove(m,promo='Q'){let before=copy(state),piece=state.b[m.from[0]][m.from[1]],capture=state.b[m.to[0]][m.to[1]]||m.ep;apply(state,m,promo);let san=notation(m,piece,!!capture,m.promote?promo:null);if(inCheck(state,state.turn)){if(!legalMoves(state).length)san+='#';else san+='+'}history.push({before,san});lastMove=m;selected=null;legal=[];pendingPromotion=null;$('promotionModal').classList.remove('show');render()}
+function finishMove(m,promo='Q'){let before=copy(state),previousLast=lastMove,piece=state.b[m.from[0]][m.from[1]],capture=state.b[m.to[0]][m.to[1]]||m.ep;apply(state,m,promo);let san=notation(m,piece,!!capture,m.promote?promo:null);if(inCheck(state,state.turn)){if(!legalMoves(state).length)san+='#';else san+='+'}history.push({before,san,previousLast});lastMove=m;selected=null;legal=[];pendingPromotion=null;$('promotionModal').classList.remove('show');render()}
 function newGame(){state=fresh();history=[];selected=null;legal=[];lastMove=null;$('promotionModal').classList.remove('show');render()}
-function undoMove(){if(!history.length)return;let last=history.pop();state=last.before;lastMove=history.length?null:null;selected=null;legal=[];render()}
+function undoMove(){if(!history.length)return;let last=history.pop();state=last.before;lastMove=last.previousLast;selected=null;legal=[];render()}
 function flipBoard(){flipped=!flipped;render()}
-function toggleCoords(){coords=!coords;event.target.textContent='Coordinates: '+(coords?'On':'Off');render()}
+function toggleCoords(){coords=!coords;$('coordsButton').textContent='Coordinates: '+(coords?'On':'Off');render()}
 newGame();
 </script>
 </body></html>
